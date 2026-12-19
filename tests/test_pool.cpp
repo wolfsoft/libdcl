@@ -12,6 +12,15 @@ using namespace dbp;
 pool<string> _pool;
 pool<string> _pool_l(unique_ptr<pool_size_policy>(new pool_size_limited_policy(MAX_POOL_SIZE)));
 
+// A singleton whose instance is created by forwarding a move-only pool policy
+// through singleton::instance(C&&). This exercises the perfect-forwarding path.
+class policy_pool: public pool<string>, public singleton<policy_pool> {
+	friend class singleton<policy_pool>;
+private:
+	policy_pool(): pool<string>() { };
+	policy_pool(unique_ptr<pool_size_policy> policy): pool<string>(std::move(policy)) { };
+};
+
 class test {
 public:
 	test(): app(application::instance()) {
@@ -98,6 +107,17 @@ public:
 		rslt = rslt && (*ss == "TestLimit");
 		rslt = rslt && (_pool_l.in_use() == 1);
 		rslt = rslt && (_pool_l.size() == MAX_POOL_SIZE);
+		// 5. Test singleton construction by forwarding a move-only policy
+		{
+			unique_ptr<pool_size_policy> policy(new pool_size_limited_policy(MAX_POOL_SIZE));
+			policy_pool &pp = policy_pool::instance(std::move(policy));
+			{
+				pool_ptr<string> sp = pp.acquire();
+				(*sp) = "TestSingleton";
+			}
+			// the item was returned to the pool, so reacquire must reuse it
+			rslt = rslt && (*pp.acquire() == "TestSingleton");
+		}
 		return rslt ? 0 : -1;
 	};
 	void do_execute(thread_int&) {

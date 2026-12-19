@@ -67,11 +67,11 @@ public:
 		return *_instance;
 	};
 	template <class C>
-	static T& instance(C arg) {
+	static T& instance(C &&arg) {
 		if (!_instance.get()) {
 			mutex_guard m(_cs);
 			if (!_instance.get())
-				_instance.reset(new T(arg));
+				_instance.reset(new T(std::forward<C>(arg)));
 		}
 		return *_instance;
 	};

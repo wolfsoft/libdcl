@@ -18,8 +18,7 @@ class database_pool: public pool<connection>, public singleton<database_pool> {
 	friend class singleton<database_pool>;
 private:
 	database_pool(): pool<connection>() { };
-	//database_pool(std::unique_ptr<pool_size_policy> policy): pool<connection>(std::move(policy)) { };
-	database_pool(pool_size_policy* policy): pool<connection>(std::unique_ptr<pool_size_policy>(policy)) { };
+	database_pool(std::unique_ptr<pool_size_policy> policy): pool<connection>(std::move(policy)) { };
 };
 
 
@@ -31,9 +30,8 @@ public:
 	int on_execute() {
 		bool rslt = false;
 
-		//unique_ptr<pool_size_policy> pool_size;
-		//pool_size.reset(new pool_size_unlimited_policy());
-		database_pool &pool = database_pool::instance(new pool_size_unlimited_policy());
+		std::unique_ptr<pool_size_policy> pool_size(new pool_size_unlimited_policy());
+		database_pool &pool = database_pool::instance(std::move(pool_size));
 
 		pool_ptr<connection> db = pool.acquire(dsn + user);
 		if (!db->is_open())
