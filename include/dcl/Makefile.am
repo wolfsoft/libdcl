@@ -1,3 +1,3 @@
-dclinclude_HEADERS = *.h
+dclinclude_HEADERS = $(wildcard *.h)
 
 dclincludedir= $(includedir)/dcl
