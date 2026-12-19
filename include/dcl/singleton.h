@@ -23,6 +23,7 @@
 #define _SINGLETON_H_
 
 #include <memory>
+#include <utility>
 
 #include <dcl/mutex.h>
 #include <dcl/noncopyable.h>

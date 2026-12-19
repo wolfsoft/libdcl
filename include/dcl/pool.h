@@ -26,6 +26,7 @@
 #include <queue>
 #include <map>
 #include <memory>
+#include <utility>
 
 #include <dcl/mutex.h>
 #include <dcl/semaphore.h>
