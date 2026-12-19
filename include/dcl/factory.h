@@ -24,11 +24,7 @@
 
 #include <string>
 
-#ifdef HAVE_CXX11
 #include <unordered_map>
-#else
-#include <tr1/unordered_map>
-#endif
 
 #include <dcl/exception.h>
 
@@ -129,11 +125,7 @@ public:
 	};
 private:
 	typedef T *(*create_instance_func)();
-#ifdef HAVE_CXX11
 	std::unordered_map<std::string, create_instance_func> _creator;
-#else
-	std::tr1::unordered_map<std::string, create_instance_func> _creator;
-#endif
 };
 
 } // namespace

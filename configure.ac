@@ -117,8 +117,7 @@ if test -z $sed; then
 		to compile the documentation.])
 fi
 
-#check c++ features
-AX_SHARED_PTR
+# check c++ features are enforced by AX_CXX_COMPILE_STDCXX_11 above
 
 #
 # define build options
