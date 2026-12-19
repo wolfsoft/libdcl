@@ -22,37 +22,10 @@
 #ifndef _SHARED_PTR_H_
 #define _SHARED_PTR_H_
 
-#ifdef HAVE_CONFIG_H
-#include "config.h"
-#endif
+#include <memory>
 
-#ifdef HAVE_STD_SHARED_PTR
-	#include <memory>
-	namespace dbp {
-		using std::shared_ptr;
-	}
-#else
-	#ifdef HAVE_STD_TR1_SHARED_PTR
-		#include <tr1/memory>
-		namespace dbp {
-			using std::tr1::shared_ptr;
-		}
-	#else
-		#ifdef HAVE_BOOST_SHARED_PTR
-			#include <boost/shared_ptr.hpp>
-			namespace dbp {
-				using boost::shared_ptr;
-			}
-		#else
-			#ifdef HAVE_BOOST_TR1_SHARED_PTR
-				#include <boost/tr1/shared_ptr.hpp>
-				namespace dbp {
-					using boost::tr1::shared_ptr;
-				}
-			#endif
-		#endif
-	#endif
-#endif
+namespace dbp {
+	using std::shared_ptr;
+}
 
 #endif /*_SHARED_PTR_H_*/
-
