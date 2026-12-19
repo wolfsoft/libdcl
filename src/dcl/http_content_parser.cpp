@@ -33,6 +33,7 @@ using namespace std;
 // abstract parser interface
 class http_parser {
 public:
+	virtual ~http_parser() { };
 	virtual http_content_elements parse() = 0;
 	void set_content(const char *buffer, size_t size) {
 		buf = buffer;

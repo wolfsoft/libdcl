@@ -36,6 +36,7 @@ namespace dbp {
 
 class pool_size_policy {
 public:
+	virtual ~pool_size_policy() { };
 	virtual void lock() = 0;
 	virtual void unlock() = 0;
 };
