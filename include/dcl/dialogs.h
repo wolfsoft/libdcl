@@ -51,6 +51,8 @@ namespace message_response {
 */
 class message_box {
 public:
+	//! Destructor
+	virtual ~message_box() { };
 	//! Initialize the dialog.
 	/*!
 		Initializes the dialog with the information passed.
