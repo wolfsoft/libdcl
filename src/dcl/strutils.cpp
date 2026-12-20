@@ -313,22 +313,22 @@ double my_strtod(const char *str, char **endptr) {
 
 template <>
 int from_string(const std::string &value) {
-	return strtol(value.c_str(), NULL, 0);
+	return strtol(value.c_str(), nullptr, 0);
 }
 
 template <>
 void* from_string(const std::string &value) {
-	return (void*)strtoull(value.c_str(), NULL, 0);
+	return (void*)strtoull(value.c_str(), nullptr, 0);
 }
 
 template <>
 float from_string(const std::string &value) {
-	return (float)my_strtod(value.c_str(), NULL);
+	return (float)my_strtod(value.c_str(), nullptr);
 }
 
 template <>
 double from_string(const std::string &value) {
-	return my_strtod(value.c_str(), NULL);
+	return my_strtod(value.c_str(), nullptr);
 }
 
 } // namespace

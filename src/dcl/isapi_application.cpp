@@ -138,7 +138,7 @@ void isapi_application::send_response(const http_response &response) {
 	hdr.cchHeader = h.length();
 	hdr.fKeepConn = false;
 	isapi_req->ServerSupportFunction(isapi_req->ConnID,
-	  HSE_REQ_SEND_RESPONSE_HEADER_EX, &hdr, NULL, NULL);
+	  HSE_REQ_SEND_RESPONSE_HEADER_EX, &hdr, nullptr, nullptr);
 	// if there is a content, send it too	
 	DWORD len = response.get_content_size();
 	if (len > 0)

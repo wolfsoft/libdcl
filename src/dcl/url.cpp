@@ -95,7 +95,7 @@ void url::parse(const string &value) {
 	if (!scheme.empty() && (scheme != "file")) {
 		// assign a port by a scheme
 		struct servent *s;
-		if ((s = getservbyname(scheme.c_str(), "tcp")) != NULL) {
+		if ((s = getservbyname(scheme.c_str(), "tcp")) != nullptr) {
 			port = ntohs(s->s_port);
 		}
 		// search for username
@@ -274,7 +274,7 @@ std::string url::str() const {
 		rslt += host;
 		if (port > 0) {
 			struct servent *s;
-			if ((s = getservbyname(scheme.c_str(), "tcp")) != NULL) {
+			if ((s = getservbyname(scheme.c_str(), "tcp")) != nullptr) {
 				int s_port = ntohs(s->s_port);
 				if (s_port != port)
 					rslt += ":" + to_string<int>(port);

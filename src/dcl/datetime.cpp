@@ -41,7 +41,7 @@ int datetime::operator-(const datetime& rhs) {
 }
 
 datetime& datetime::now() {
-	_t = time(NULL);
+	_t = time(nullptr);
 	return *this;
 }
 
@@ -137,7 +137,7 @@ std::string datetime::as_gmt() const {
 	char buffer[128];
 	locale_t loc, old_loc;
 
-	loc = newlocale(LC_ALL_MASK, "C", NULL);
+	loc = newlocale(LC_ALL_MASK, "C", nullptr);
 	old_loc = uselocale(loc);
 	freelocale(loc);
 	strftime(buffer, 128, "%a, %d %b %Y %H:%M:%S GMT", tm);

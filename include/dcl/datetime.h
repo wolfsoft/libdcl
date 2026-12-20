@@ -83,7 +83,7 @@ public:
 	typedef bool (datetime::*bool_type)() const;
 	//! Comparison operator (safe bool)
 	operator bool_type() const {
-		return empty() ? NULL : &datetime::empty;
+		return empty() ? nullptr : &datetime::empty;
 	}
 	//! Set to current time
 	datetime& now();

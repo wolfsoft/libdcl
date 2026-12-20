@@ -112,7 +112,7 @@ public:
 		ct = trim()(ct);
 		cv = trim()(cv);
 		// create concrete parser
-		http_parser *p = NULL;
+		http_parser *p = nullptr;
 		try {
 			p = f.create(ct);
 		}

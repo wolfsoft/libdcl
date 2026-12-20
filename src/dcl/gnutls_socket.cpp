@@ -54,11 +54,11 @@ class ssl_socket_impl: public socket {
 public:
 	//! Constructor
 	ssl_socket_impl(const socket &src): socket(src), need_handshake(true),
-	  x509_cred(NULL) {
+	  x509_cred(nullptr) {
 		gnutls_init::instance();
 		gnutls_dh_params_init(&dh_params);
 		gnutls_dh_params_generate2(dh_params, DH_BITS);
-		gnutls_priority_init(&priority_cache, "NORMAL", NULL);
+		gnutls_priority_init(&priority_cache, "NORMAL", nullptr);
 		::gnutls_init(&session, GNUTLS_SERVER);
 		gnutls_priority_set(session, priority_cache);
 		gnutls_certificate_server_set_request(session, GNUTLS_CERT_REQUEST);

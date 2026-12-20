@@ -67,7 +67,7 @@ public:
 		}
 		// some deletes when no row affected
 		q("delete from test2 where id = :id") << -1 << query::flush();
-		// some deletes with NULL param
+		// some deletes with nullptr param
 		{
 			query::parameters &p = q.prepare("delete from test2 where id = :id");
 			q.execute();

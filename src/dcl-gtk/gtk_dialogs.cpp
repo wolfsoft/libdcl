@@ -54,7 +54,7 @@ message_response::message_response gtk_message_box::execute() {
 	else
 		title = _message.c_str();
 	// create the gtk_message_dialog object
-	_dialog = gtk_message_dialog_new(NULL, GTK_DIALOG_MODAL, mt, bt,
+	_dialog = gtk_message_dialog_new(nullptr, GTK_DIALOG_MODAL, mt, bt,
 	  title);
 	if (!_dialog)
 		throw dbp::exception(

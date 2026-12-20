@@ -36,7 +36,7 @@ gtk_application::gtk_application(): app(application::instance()) {
 }
 
 void gtk_application::exception_handler(const std::exception &e) {
-	GtkWidget *dialog = gtk_message_dialog_new(NULL,
+	GtkWidget *dialog = gtk_message_dialog_new(nullptr,
 	  GTK_DIALOG_MODAL, GTK_MESSAGE_ERROR, GTK_BUTTONS_OK,
 	  (format(_("Fatal error: {0}")) % e.what()).str().c_str());
 	gtk_dialog_run(GTK_DIALOG(dialog));

@@ -29,7 +29,7 @@
 
 namespace dbp {
 
-semaphore::semaphore(int initial_value): pimpl(NULL) {
+semaphore::semaphore(int initial_value): pimpl(nullptr) {
 	pimpl = new local::semaphore_impl(initial_value);
 }
 

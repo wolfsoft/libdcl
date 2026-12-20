@@ -38,7 +38,7 @@ class rand_seed: public singleton<rand_seed> {
 	friend class singleton<rand_seed>;
 private:
 	rand_seed() {
-		srand(time(NULL));
+		srand(time(nullptr));
 	}
 	rand_seed(const rand_seed&) {
 		rand_seed();
@@ -118,7 +118,7 @@ void uuid::assign(const std::string &value) {
 		else
 			continue;
 		if (buf.length() == 2) {
-			_data[j] = strtol(buf.c_str(), NULL, 16);
+			_data[j] = strtol(buf.c_str(), nullptr, 16);
 			buf.clear();
 			j++;
 			if (j == size)
@@ -126,14 +126,14 @@ void uuid::assign(const std::string &value) {
 		}
 	}
 	if (!buf.empty())
-		_data[j] = strtol(buf.c_str(), NULL, 16);
+		_data[j] = strtol(buf.c_str(), nullptr, 16);
 }
 
 void uuid::generate() {
 	// initialize random generator seed if needed
 	internal::rand_seed::instance();
 	// fill first bytes with current time
-	time_t t = time(NULL);
+	time_t t = time(nullptr);
 	// but copy only meaningful 32 bytes or less if it is
 	int len = sizeof(t) > 4 ? 4 : sizeof(t);
 	memcpy(&_data, &t, len);

@@ -106,7 +106,7 @@ private:
 	class daemon_logger: public dbp::logger {
 	public:
 		daemon_logger() {
-			openlog(NULL, LOG_PID, LOG_DAEMON);
+			openlog(nullptr, LOG_PID, LOG_DAEMON);
 		}
 		virtual ~daemon_logger() {
 			closelog();

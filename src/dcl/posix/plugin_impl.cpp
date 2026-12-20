@@ -30,7 +30,7 @@ using namespace std;
 
 class plugin_impl: public plugin_int {
 public:
-	plugin_impl(): handle(NULL) { };
+	plugin_impl(): handle(nullptr) { };
 	virtual ~plugin_impl();
 	virtual void init(void *data);
 	virtual void load(const std::string &file_name);
@@ -66,25 +66,25 @@ void plugin_impl::load(const std::string &file_name) {
 		if (!handle)
 			throw plugin_exception(dlerror());
 		// search for the exported create_object function
-		const char *error = NULL;
+		const char *error = nullptr;
 		_init = (_init_func) dlsym(handle, "init");
-		if ((error = dlerror()) != NULL)
+		if ((error = dlerror()) != nullptr)
 			throw plugin_exception(string(error));
 		_create_object = (_create_object_func) dlsym(handle, "create_object");
-		if ((error = dlerror()) != NULL)
+		if ((error = dlerror()) != nullptr)
 			throw plugin_exception(string(error));
 		_destroy_object = (_destroy_object_func)
 		  dlsym(handle, "destroy_object");
-		if ((error = dlerror()) != NULL)
+		if ((error = dlerror()) != nullptr)
 			throw plugin_exception(string(error));
 		_finalize = (_finalize_func) dlsym(handle, "finalize");
-		if ((error = dlerror()) != NULL)
+		if ((error = dlerror()) != nullptr)
 			throw plugin_exception(string(error));
 	}
 	catch (...) {
 		if (handle)
 			dlclose(handle);
-		handle = NULL;
+		handle = nullptr;
 		// clear any existing error
 		dlerror();
 		throw;

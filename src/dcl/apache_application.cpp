@@ -79,7 +79,7 @@ http_request apache_application::get_request(local::apache_helper *apache,
   request_rec *apache_req) const {
 	http_request req;
 	// read request headers
-	apr_table_do(fill_request, &req, apache_req->headers_in, NULL);
+	apr_table_do(fill_request, &req, apache_req->headers_in, nullptr);
 	req.set_auth_type(to_string<const char*>(apache_req->ap_auth_type));
 	req.set_remote_user(to_string<const char*>(apache_req->user));
 	req.set_path_translated(to_string<const char*>(apache_req->filename));
@@ -103,7 +103,7 @@ http_request apache_application::get_request(local::apache_helper *apache,
 
 	// read request body
 	size_t len = 0;
-	char *buffer = NULL;
+	char *buffer = nullptr;
 	apache->input(&len, &buffer, apache_req);
 	if (len > 0)
 		req.set_content(len, buffer);

@@ -31,7 +31,7 @@ namespace dbp {
 
 using namespace std;
 
-daemon_application::daemon_application(): pimpl(NULL) {
+daemon_application::daemon_application(): pimpl(nullptr) {
 	pimpl = &singleton<local::daemon_application>::instance();
 }
 

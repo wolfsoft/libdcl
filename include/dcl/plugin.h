@@ -99,7 +99,7 @@ void finalize();
 		memory leaks.
 
 		\param object_name a name of the object to create.
-		\return pointer to a object or NULL if this object is not supported.
+		\return pointer to a object or nullptr if this object is not supported.
 	*/
 	virtual disposable* create_object(const std::string &object_name) = 0;
 	//! Destroy object

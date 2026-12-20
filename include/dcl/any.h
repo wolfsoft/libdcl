@@ -39,9 +39,9 @@ class any {
 	friend std::ostream& operator<<(std::ostream &str, const any &value);
 public:
 	//! Constructor
-	any(): pimpl(NULL) { }
+	any(): pimpl(nullptr) { }
 	//! Copy constructor
-	any(const any &other): pimpl(NULL) {
+	any(const any &other): pimpl(nullptr) {
 		if (other.pimpl)
 			pimpl = other.pimpl->clone();
 	}
@@ -56,7 +56,7 @@ public:
 		if (other.pimpl)
 			pimpl = other.pimpl->clone();
 		else
-			pimpl = NULL;
+			pimpl = nullptr;
 		return *this;
 	}
 	//! Destructor
@@ -66,14 +66,14 @@ public:
 	//! Clear value
 	void clear() {
 		if (pimpl) delete pimpl;
-		pimpl = NULL;
+		pimpl = nullptr;
 	}
 	//! Check for empty value
 	/*!
 		\returns true, if the value is not defined and false otherwise.
 	*/
 	bool empty() const {
-		return (pimpl == NULL);
+		return (pimpl == nullptr);
 	}
 	//! Determine the value type
 	/*!

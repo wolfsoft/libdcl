@@ -31,7 +31,7 @@ using namespace dbp;
 class event_impl: public event_int {
 public:
 	event_impl(void *m): _m(static_cast<pthread_mutex_t*>(m)) {
-		pthread_cond_init(&_event, NULL);
+		pthread_cond_init(&_event, nullptr);
 	}
 	virtual ~event_impl() {
 		pthread_cond_destroy(&_event);

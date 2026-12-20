@@ -107,7 +107,7 @@ http_request cgi_application::get_request(char **env) {
 }
 
 http_request cgi_application::get_request() {
-	return get_request(NULL);
+	return get_request(nullptr);
 }
 
 void cgi_application::send_response(const http_response &response) {

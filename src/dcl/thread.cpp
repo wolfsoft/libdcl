@@ -29,7 +29,7 @@
 
 namespace dbp {
 
-thread::thread(): pimpl(NULL) {
+thread::thread(): pimpl(nullptr) {
 	pimpl = new local::thread_impl();
 };
 

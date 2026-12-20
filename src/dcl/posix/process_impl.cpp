@@ -82,7 +82,7 @@ void str2argv(const string src, strings &argv) {
 class process_impl: public process_int {
 public:
 	//! Constructor
-	process_impl(): _in(NULL), _out(NULL), _err(NULL) {
+	process_impl(): _in(nullptr), _out(nullptr), _err(nullptr) {
 	}
 	//! Constructor
 	process_impl(std::istream &in, std::ostream &out,
@@ -118,7 +118,7 @@ public:
 			for (strings::iterator i = s.begin(); i != s.end(); ++i) {
 				a.push_back(const_cast<char*>(i->c_str()));
 			}
-			a.push_back(NULL);
+			a.push_back(nullptr);
 			// replace stdio handles to pipes
 			dup2(in[0], STDIN_FILENO);
 			dup2(out[1], STDOUT_FILENO);
@@ -159,7 +159,7 @@ public:
 			if (_out)
 				while (!feof (stream)
 				  && !ferror (stream)
-				  && fgets (buffer, BUF_SIZE, stream) != NULL) {
+				  && fgets (buffer, BUF_SIZE, stream) != nullptr) {
 					_out->write(buffer, strlen(buffer));
 					if (!_out->good()) break;
 				};
@@ -169,7 +169,7 @@ public:
 			if (_err)
 				while (!feof (stream)
 				  && !ferror (stream)
-				  && fgets (buffer, BUF_SIZE, stream) != NULL) {
+				  && fgets (buffer, BUF_SIZE, stream) != nullptr) {
 					_err->write(buffer, strlen(buffer));
 					if (!_err->good()) break;
 				};

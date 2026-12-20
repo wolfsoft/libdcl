@@ -50,7 +50,7 @@ private:
 class ssl_socket_impl: public socket {
 public:
 	//! Constructor
-	ssl_socket_impl(const socket &src): socket(src), ctx(NULL), ssl(NULL) {
+	ssl_socket_impl(const socket &src): socket(src), ctx(nullptr), ssl(nullptr) {
 		openssl_init::instance();
 		// The method describes which SSL protocol we will be using
 		// (SSLv2, SSLv3 and TLSv1)
@@ -77,7 +77,7 @@ public:
 	  const std::string &cert, const std::string &key,
 	  const std::string &crl) {
 	  	// Load CA certificate
-		if (!ca.empty() && SSL_CTX_load_verify_locations(ctx, ca.c_str(), NULL))
+		if (!ca.empty() && SSL_CTX_load_verify_locations(ctx, ca.c_str(), nullptr))
 			throw socket_exception(_("invalid CA certificate"));
 		// TODO: load CRL file too
 		// Load certificate file

@@ -75,7 +75,7 @@ public:
 	typedef bool (uuid::*bool_type)() const;
 	//! Comparison operator (check for empty value)
 	operator bool_type() const {
-		return empty() ? NULL : &uuid::empty;
+		return empty() ? nullptr : &uuid::empty;
 	}
 	//! Generate new uuid value
 	void generate();
