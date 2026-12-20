@@ -43,15 +43,15 @@ public:
 
 class pool_size_unlimited_policy: public pool_size_policy {
 public:
-	virtual void lock() { };
-	virtual void unlock() { };
+	virtual void lock() override { };
+	virtual void unlock() override { };
 };
 
 class pool_size_limited_policy: public pool_size_policy {
 public:
 	pool_size_limited_policy(size_t size_limit): s(size_limit) { };
-	virtual void lock() { s.lock(); };
-	virtual void unlock() { s.unlock(); }
+	virtual void lock() override { s.lock(); };
+	virtual void unlock() override { s.unlock(); }
 private:
 	semaphore s;
 };

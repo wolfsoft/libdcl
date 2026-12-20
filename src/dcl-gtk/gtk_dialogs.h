@@ -33,8 +33,8 @@ class gtk_message_box: public message_box {
 public:
 	virtual void init(const std::string &title, const std::string &message,
 	  message_type::message_type type = message_type::error,
-	  message_buttons::message_buttons buttons = message_buttons::ok);
-	virtual message_response::message_response execute();
+	  message_buttons::message_buttons buttons = message_buttons::ok) override;
+	virtual message_response::message_response execute() override;
 private:
 	GtkMessageType mt;
 	GtkButtonsType bt;

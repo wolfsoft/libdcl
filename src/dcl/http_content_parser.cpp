@@ -47,7 +47,7 @@ protected:
 // generic content parser interface (no parsing)
 class http_generic_parser: public http_parser {
 public:
-	virtual http_content_elements parse() {
+	virtual http_content_elements parse() override {
 		http_content_elements elements;
 		if (buf && buf_size > 0) {
 			http_content_element element;
@@ -63,7 +63,7 @@ public:
 // application/x-www-form-urlencoded parser
 class http_urlencoded_parser: public http_parser {
 public:
-	virtual http_content_elements parse() {
+	virtual http_content_elements parse() override {
 		http_content_elements elements;
 		if (buf) {
 			http_content_element element;
@@ -88,7 +88,7 @@ public:
 // multipart/form-data parser
 class http_form_data_parser: public http_parser {
 public:
-	virtual http_content_elements parse() {
+	virtual http_content_elements parse() override {
 		http_content_elements elements;
 		if (buf) {
 		}
