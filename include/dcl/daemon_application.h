@@ -93,39 +93,39 @@ class daemon_application: public daemon_application_int,
   public singleton<daemon_application> {
 	friend class singleton<daemon_application>;
 public:
-	virtual void set_name(const std::string &name) {
+	virtual void set_name(const std::string &name) override {
 		pimpl->set_name(name);
 	};
-	virtual void set_description(const std::string &description) {
+	virtual void set_description(const std::string &description) override {
 		pimpl->set_description(description);
 	};
 	virtual void register_cmdline_parameter(const cmdline_parameter &param,
-	  cmdline_parameter_handler handler) {
+	  cmdline_parameter_handler handler) override {
 		pimpl->register_cmdline_parameter(param, handler);
 	};
-	virtual void on_execute(on_execute_handler handler) {
+	virtual void on_execute(on_execute_handler handler) override {
 		pimpl->on_execute(handler);
 	};
-	virtual void on_exception(on_exception_handler handler) {
+	virtual void on_exception(on_exception_handler handler) override {
 		pimpl->on_exception(handler);
 	};
-	virtual int run(int argc, char *argv[]) {
+	virtual int run(int argc, char *argv[]) override {
 		return pimpl->run(argc, argv);
 	};
-	virtual void on_reload_configuration(on_reload_configuration_handler handler) {
+	virtual void on_reload_configuration(on_reload_configuration_handler handler) override {
 		pimpl->on_reload_configuration(handler);
 	};
-	virtual void on_pause(on_pause_handler handler) {
+	virtual void on_pause(on_pause_handler handler) override {
 		pimpl->on_pause(handler);
 	};
-	virtual void on_resume(on_resume_handler handler) {
+	virtual void on_resume(on_resume_handler handler) override {
 		pimpl->on_resume(handler);
 	};
-	virtual void on_terminate(on_terminate_handler handler) {
+	virtual void on_terminate(on_terminate_handler handler) override {
 		pimpl->on_terminate(handler);
 	};
 	//! Returns the logger based on system logging mechanism
-	virtual dbp::logger& get_logger()  {
+	virtual dbp::logger& get_logger() override  {
 		return pimpl->get_logger();
 	};
 	

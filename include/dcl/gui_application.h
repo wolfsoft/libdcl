@@ -41,27 +41,27 @@ class gui_application: public application_int,
 	friend class singleton<gui_application>;
 public:
 	virtual ~gui_application();
-	virtual void set_name(const std::string &app_name) {
+	virtual void set_name(const std::string &app_name) override {
 		pimpl->set_name(app_name);
 	};
-	virtual void set_description(const std::string &description) {
+	virtual void set_description(const std::string &description) override {
 		pimpl->set_description(description);
 	};
 	virtual void register_cmdline_parameter(const cmdline_parameter &param,
-	  application_int::cmdline_parameter_handler handler) {
+	  application_int::cmdline_parameter_handler handler) override {
 		pimpl->register_cmdline_parameter(param, handler);
 	};
-	virtual void on_execute(on_execute_handler handler) {
+	virtual void on_execute(on_execute_handler handler) override {
 		pimpl->on_execute(handler);
 	};
-	virtual void on_exception(on_exception_handler handler) {
+	virtual void on_exception(on_exception_handler handler) override {
 		pimpl->on_exception(handler);
 	};
-	virtual int run(int argc, char *argv[]) {
+	virtual int run(int argc, char *argv[]) override {
 		return pimpl->run(argc, argv);
 	};
 	//! Returns the logger based on simple stdout/stderr
-	virtual dbp::logger& get_logger()  {
+	virtual dbp::logger& get_logger() override  {
 		return pimpl->get_logger();
 	};
 	//! Reference to the widget factory

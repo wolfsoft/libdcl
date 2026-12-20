@@ -32,12 +32,12 @@ class plugin_impl: public plugin_int {
 public:
 	plugin_impl(): handle(nullptr) { };
 	virtual ~plugin_impl();
-	virtual void init(void *data);
-	virtual void load(const std::string &file_name);
-	virtual disposable* create_object(const std::string &object_name);
-	virtual void destroy_object(disposable *object);
+	virtual void init(void *data) override;
+	virtual void load(const std::string &file_name) override;
+	virtual disposable* create_object(const std::string &object_name) override;
+	virtual void destroy_object(disposable *object) override;
 protected:
-	virtual void finalize();
+	virtual void finalize() override;
 private:
 	void* handle;
 	std::string _filename;

@@ -109,8 +109,8 @@ class application: public application_int,
   public singleton<application> {
 	friend class singleton<application>;
 public:
-	virtual void set_name(const std::string &app_name);
-	virtual void set_description(const std::string &description);
+	virtual void set_name(const std::string &app_name) override;
+	virtual void set_description(const std::string &description) override;
 	virtual void register_cmdline_parameter(const cmdline_parameter &param,
 	  application_int::cmdline_parameter_handler handler);
 	//! Register the application main execute cycle handler
@@ -123,11 +123,11 @@ public:
 
 		\param handler an execute command delegate.
 	*/
-	virtual void on_execute(on_execute_handler handler);
+	virtual void on_execute(on_execute_handler handler) override;
 	//! Register the exception handler
-	virtual void on_exception(on_exception_handler handler);
+	virtual void on_exception(on_exception_handler handler) override;
 	//! Execute the application
-	virtual int run(int argc, char *argv[]);
+	virtual int run(int argc, char *argv[]) override;
 	//! Get application name
 	/*!
 		Returns a value previously set by set_name() call.
@@ -150,7 +150,7 @@ public:
 		return _app_description;
 	};
 	//! Returns the logger based on simple stdout/stderr
-	virtual dbp::logger& get_logger()  {
+	virtual dbp::logger& get_logger() override  {
 		return logger;
 	};
 protected:
@@ -159,7 +159,7 @@ private:
 
 	class console_logger: public dbp::logger {
 	public:
-		virtual void log(log_level::log_level level, const std::string &message);
+		virtual void log(log_level::log_level level, const std::string &message) override;
 	};
 
 	std::string _app_path, _app_name, _app_description;
