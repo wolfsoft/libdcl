@@ -43,7 +43,7 @@ bool http_server::process_data(const socket &connection,
 	if (!request_handler)
 		return false;
 	// obtain the request related to socket handle
-	request *req = NULL;
+	request *req = nullptr;
 	{
 		mutex_guard m(lock);
 		requests::iterator it = reqs.find(connection.handle());

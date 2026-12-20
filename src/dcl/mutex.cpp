@@ -29,7 +29,7 @@
 
 namespace dbp {
 
-mutex::mutex(): pimpl(NULL) {
+mutex::mutex(): pimpl(nullptr) {
 	pimpl = new local::mutex_impl();
 }
 

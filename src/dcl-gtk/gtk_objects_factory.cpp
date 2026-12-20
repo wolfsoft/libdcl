@@ -56,7 +56,7 @@ disposable* create_object(const char *object_name) {
 	if (strcmp(object_name, "widget_factory") == 0)
 		return new gtk_widget_factory();
 	else
-		return NULL;
+		return nullptr;
 };
 
 void destroy_object(disposable *object) {

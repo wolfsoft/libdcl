@@ -153,7 +153,7 @@ const query::fields& query::execute() {
 	  	if (i->value.empty())
 			r = SQLBindParameter(stmt, num,
 			  SQL_PARAM_INPUT, SQL_C_CHAR, SQL_VARCHAR, 0,
-			  0, NULL, 0, &_null);
+			  0, nullptr, 0, &_null);
 		else
 			r = SQLBindParameter(stmt, num,
 	  		  SQL_PARAM_INPUT, SQL_C_CHAR, SQL_VARCHAR, i->value.length(),
@@ -224,7 +224,7 @@ bool query::next() {
 			SQLINTEGER native_error = 0;
 			SQLSMALLINT message_len = 0;
 			SQLGetDiagRec(SQL_HANDLE_STMT, stmt, 1, (SQLCHAR*)&odbc_error,
-			  &native_error, NULL, 0, &message_len);
+			  &native_error, nullptr, 0, &message_len);
 			if (string(odbc_error) == string("24000")) return false;
 		}
 		throw query_exception(

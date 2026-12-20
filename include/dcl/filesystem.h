@@ -73,7 +73,7 @@ public:
 		int _rownum;
 		std::string _filename;
 		filesystem *_fs;
-		const_iterator(): _rownum(0), _fs(NULL) { };
+		const_iterator(): _rownum(0), _fs(nullptr) { };
 		const_iterator(filesystem *fs, const std::string &pattern):
 		  _rownum(0), _fs(fs) {
 			if (_fs->find_first_file(pattern, _filename))

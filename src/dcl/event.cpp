@@ -29,7 +29,7 @@
 
 namespace dbp {
 
-event::event(mutex &m): pimpl(NULL), _m(m) {
+event::event(mutex &m): pimpl(nullptr), _m(m) {
 	pimpl = new local::event_impl(_m.pimpl->handle());
 }
 

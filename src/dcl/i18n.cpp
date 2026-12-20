@@ -61,7 +61,7 @@ locale_t i18n::locale(const std::string &name) {
 #ifdef _WIN32
 #else
 	locale_t loc, old_loc;
-	loc = newlocale(LC_ALL_MASK, name.c_str(), NULL);
+	loc = newlocale(LC_ALL_MASK, name.c_str(), nullptr);
 	old_loc = uselocale(loc);
 	freelocale(loc);
 	return old_loc;

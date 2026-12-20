@@ -55,7 +55,7 @@ const char *inet_ntop(int af, const void *src, char *dst, socklen_t cnt) {
 		in.sin_family = AF_INET;
 		memcpy(&in.sin_addr, src, sizeof(struct in_addr));
 		getnameinfo((struct sockaddr *)&in,
-		  sizeof(struct sockaddr_in), dst, cnt, NULL, 0, NI_NUMERICHOST);
+		  sizeof(struct sockaddr_in), dst, cnt, nullptr, 0, NI_NUMERICHOST);
 		return dst;
 	} else
 		if (af == AF_INET6) {
@@ -64,20 +64,20 @@ const char *inet_ntop(int af, const void *src, char *dst, socklen_t cnt) {
 			in.sin6_family = AF_INET6;
 			memcpy(&in.sin6_addr, src, sizeof(struct in_addr6));
 			getnameinfo((struct sockaddr *)&in,
-			  sizeof(struct sockaddr_in6), dst, cnt, NULL, 0, NI_NUMERICHOST);
+			  sizeof(struct sockaddr_in6), dst, cnt, nullptr, 0, NI_NUMERICHOST);
 			return dst;
 	}
-	return NULL;
+	return nullptr;
 }
 #endif
 
 #ifndef HAVE_INET_PTON
 int inet_pton(int af, const char *src, void *dst) {
-	struct addrinfo hints, *res = NULL;
+	struct addrinfo hints, *res = nullptr;
 	memset(&hints, 0, sizeof(hints));
 	hints.ai_flags = AI_NUMERICHOST;
 	hints.ai_family = af;
-	if (getaddrinfo(src, NULL, &hints, &res) != 0) {
+	if (getaddrinfo(src, nullptr, &hints, &res) != 0) {
 		return -1;
 	}
 	if (res) {
@@ -104,7 +104,7 @@ void socket_address::parse(const std::string &addr) {
 	host = a[0];
 	if (!host.empty() && (host != "*")) {
 		hostent *h;
-		if ((h = gethostbyname(host.c_str())) == NULL) {
+		if ((h = gethostbyname(host.c_str())) == nullptr) {
 			switch (h_errno) {
 				case HOST_NOT_FOUND:
 					throw socket_exception(
@@ -121,7 +121,7 @@ void socket_address::parse(const std::string &addr) {
 		}
 		// if several IP addresses are assigned to a host, add them all
 		char str[INET6_ADDRSTRLEN];
-		for (char **pptr = h->h_addr_list; *pptr != NULL; pptr++)
+		for (char **pptr = h->h_addr_list; *pptr != nullptr; pptr++)
 			push_back(inet_ntop(h->h_addrtype, *pptr, str, sizeof(str)));
 	}
 	// if a port part exists, convert it to integer

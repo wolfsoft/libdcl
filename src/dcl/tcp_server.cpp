@@ -164,7 +164,7 @@ void tcp_server::io_process(thread_int&) {
 		tv.tv_sec = 0;
 		tv.tv_usec = 10000;
 		// poll of socket events
-		int r = ::select(n + 1, &rfds, &wfds, NULL, &tv);
+		int r = ::select(n + 1, &rfds, &wfds, nullptr, &tv);
 		// in case of error
 		if (r < 0)
 			throw socket_exception(_("can't initialize input/output thread"));
@@ -230,7 +230,7 @@ void tcp_server::connection_accept(socket &ls) {
 	}
 	// accept the connection
 	socket s = ls.accept();
-	request *rq = NULL;
+	request *rq = nullptr;
 	if (!create_io_handler)
 		rq = new request(new socket(s));
 	else {
@@ -336,7 +336,7 @@ void tcp_server::working_process(thread_int&) {
 
 void tcp_server::working_process(thread_int&) {
 	while (1) {
-		request *rq = NULL;
+		request *rq = nullptr;
 		try {
 			// take the connection from the ready-to-process
 			// connections pool

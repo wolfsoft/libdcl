@@ -40,10 +40,10 @@ public:
 	}
 private:
 	SQLHENV henv;
-	environment(): henv(NULL) {
+	environment(): henv(nullptr) {
 		// will use pooling
 		SQLRETURN r = SQLSetEnvAttr(
-			NULL,  // make process level cursor pooling
+			nullptr,  // make process level cursor pooling
 			SQL_ATTR_CONNECTION_POOLING,
 			(SQLPOINTER)SQL_CP_ONE_PER_DRIVER,
 			SQL_IS_INTEGER
@@ -55,7 +55,7 @@ private:
 		// setup ODBC environment
 		r = SQLAllocHandle(SQL_HANDLE_ENV, SQL_NULL_HANDLE, &henv);
 		if ((r != SQL_SUCCESS) && (r != SQL_SUCCESS_WITH_INFO)) {
-			henv = NULL;
+			henv = nullptr;
 			throw connection_exception(
 			  _("Can't allocate ODBC environment handle"));
 		}
@@ -69,12 +69,12 @@ private:
 	};
 };
 
-connection::connection(): hdbc(NULL), _is_open(false) {
+connection::connection(): hdbc(nullptr), _is_open(false) {
 	// setup ODBC connection
 	SQLHENV &henv = environment::instance().handle();
 	SQLRETURN r = SQLAllocHandle(SQL_HANDLE_DBC, henv, &hdbc);
 	if ((r != SQL_SUCCESS) && (r != SQL_SUCCESS_WITH_INFO)) {
-		hdbc = NULL;
+		hdbc = nullptr;
 		throw connection_exception(
 		  _("Can't allocate ODBC connection handle"));
 	}
@@ -118,7 +118,7 @@ void connection::open(const std::string &connect_string) {
 	close();
 	SQLCHAR dummy[SQL_MAX_OPTION_STRING_LENGTH];
 	SQLSMALLINT dummy_size;
-	SQLRETURN r = SQLDriverConnect(hdbc, NULL,
+	SQLRETURN r = SQLDriverConnect(hdbc, nullptr,
 	  (SQLCHAR*)connect_string.c_str(), connect_string.length(),
 	  dummy, sizeof(dummy), &dummy_size, SQL_DRIVER_COMPLETE);
 	if ((r != SQL_SUCCESS) && (r != SQL_SUCCESS_WITH_INFO)) {

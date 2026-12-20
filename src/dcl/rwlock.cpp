@@ -29,7 +29,7 @@
 
 namespace dbp {
 
-rwlock::rwlock(): pimpl(NULL) {
+rwlock::rwlock(): pimpl(nullptr) {
 	pimpl = new local::rwlock_impl();
 }
 

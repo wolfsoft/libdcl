@@ -38,7 +38,7 @@ extern "C" {
 		if (strcmp(object_name, "test_object_2") == 0)
 			return new test_object_2(1, 10, "test");
 		else
-			return NULL;
+			return nullptr;
 	};
 	
 	void destroy_object(disposable *obj) {

@@ -76,7 +76,7 @@ public:
 	*/
 	class field {
 	public:
-		field(query *parent = NULL): _query(parent) { };
+		field(query *parent = nullptr): _query(parent) { };
 		int number;
 		std::string name;
 		std::string get_value() const;

@@ -52,7 +52,7 @@ namespace dbp {
 class isapi_application: public web_application_int {
 	friend DWORD ::HttpExtensionProc(EXTENSION_CONTROL_BLOCK*);
 public:
-	isapi_application(): isapi_req(NULL) { };
+	isapi_application(): isapi_req(nullptr) { };
 	virtual void on_handle_request(on_request_handler handler) {
 		request_handler = handler;
 	};

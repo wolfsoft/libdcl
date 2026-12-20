@@ -146,7 +146,7 @@ template <class T>
 class pool_ptr {
 	friend class pool<T>;
 public:
-	pool_ptr(): _item(NULL), _pool(NULL) { }
+	pool_ptr(): _item(nullptr), _pool(nullptr) { }
 	pool_ptr(T *item, pool<T> *pool, const std::string &key): _item(item),
 	  _pool(pool), _key(key) { }
 	//! Destructor
@@ -157,8 +157,8 @@ public:
 	}
 	pool_ptr(const pool_ptr<T> &src): _item(src._item), _pool(src._pool),
 	  _key(src._key) {
-		const_cast<pool_ptr<T>&>(src)._pool = NULL;
-		const_cast<pool_ptr<T>&>(src)._item = NULL;
+		const_cast<pool_ptr<T>&>(src)._pool = nullptr;
+		const_cast<pool_ptr<T>&>(src)._item = nullptr;
 	}
 	//! Assignment operator
 	pool_ptr<T>& operator=(const pool_ptr<T> &src) {
@@ -168,8 +168,8 @@ public:
 		_item = src._item;
 		_pool = src._pool;
 		_key = src._key;
-		const_cast<pool_ptr<T>&>(src)._pool = NULL;
-		const_cast<pool_ptr<T>&>(src)._item = NULL;
+		const_cast<pool_ptr<T>&>(src)._pool = nullptr;
+		const_cast<pool_ptr<T>&>(src)._item = nullptr;
 		return *this;
 	}
 	//! Return the object reference

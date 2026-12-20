@@ -87,7 +87,7 @@ public:
 			globfree(&g);
 			_need_globfree = false;
 		}
-		if (glob(pattern.c_str(), 0, NULL, &g) == 0) {
+		if (glob(pattern.c_str(), 0, nullptr, &g) == 0) {
 			_need_globfree = true;
 			return find_next_file(filename);
 		} else {

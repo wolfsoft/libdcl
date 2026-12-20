@@ -122,7 +122,7 @@ void tcp_client::listen_process(thread_int&) {
 		tv.tv_usec = 0;
 		int r = ::select(std::max_element(listen_sockets.begin(),
 		  listen_sockets.end(), cmp_sockets)->handle() + 1, &fds,
-		  NULL, NULL, &tv);
+		  nullptr, nullptr, &tv);
 		if (r < 0)
 			throw socket_exception(_("can't initialize listen thread"));
 		if (r > 0) {
@@ -168,7 +168,7 @@ void tcp_client::working_process(thread_int&) {
 	FD_ZERO(&rfds);
 	FD_ZERO(&wfds);
 	while (1) {
-		request *rq = NULL;
+		request *rq = nullptr;
 		try {
 			// take the socket from the pool
 			{
@@ -188,7 +188,7 @@ void tcp_client::working_process(thread_int&) {
 			tv.tv_sec = 1;
 			tv.tv_usec = 0;
 			int r = ::select(rq->connection.handle() + 1,
-			  &rfds, &wfds, NULL, &tv);
+			  &rfds, &wfds, nullptr, &tv);
 			if (r < 0)
 				throw socket_exception(_("can't initialize working thread"));
 			// timeout; process other waiting tasks

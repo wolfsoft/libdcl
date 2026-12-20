@@ -164,8 +164,8 @@ int dbp::apache_application::apache_handler(request_rec *r) {				\
 }																			\
 																			\
 void dbp::apache_application::apache_register_hooks(apr_pool_t*) {			\
-	ap_hook_child_init(app_init, NULL, NULL, APR_HOOK_MIDDLE);              \
-	ap_hook_handler(dbp::apache_application::apache_handler, NULL, NULL,	\
+	ap_hook_child_init(app_init, nullptr, nullptr, APR_HOOK_MIDDLE);              \
+	ap_hook_handler(dbp::apache_application::apache_handler, nullptr, nullptr,	\
 	  APR_HOOK_LAST);														\
 }																			\
 																			\
@@ -173,11 +173,11 @@ extern "C" {																\
 																			\
 module AP_MODULE_DECLARE_DATA module_name = {								\
 	STANDARD20_MODULE_STUFF, 												\
-	NULL,						/* create per-dir config structures		*/	\
-	NULL,						/* merge  per-dir config structures		*/	\
-	NULL,						/* create per-server config structures	*/	\
-	NULL,						/* merge  per-server config structures	*/	\
-	NULL,						/* table of config file commands		*/	\
+	nullptr,						/* create per-dir config structures		*/	\
+	nullptr,						/* merge  per-dir config structures		*/	\
+	nullptr,						/* create per-server config structures	*/	\
+	nullptr,						/* merge  per-server config structures	*/	\
+	nullptr,						/* table of config file commands		*/	\
 	dbp::apache_application::apache_register_hooks /* register hooks	*/	\
 };																			\
 																			\
