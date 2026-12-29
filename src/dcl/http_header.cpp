@@ -128,7 +128,10 @@ public:
 			status_map("MKACTIVITY", http_method::mkactivity),
 			status_map("BASELINE_CONTROL", http_method::baseline_control),
 			status_map("MERGE", http_method::merge),
-			status_map("HEAD", http_method::head)
+			status_map("HEAD", http_method::head),
+			status_map("QUERY", http_method::query),
+			status_map("SEARCH", http_method::search),
+			status_map("PURGE", http_method::purge)
 		};
 		map<std::string, http_method> _map(table,
 		  table + sizeof(table) / sizeof(table[0]));
@@ -166,7 +169,10 @@ public:
 			status_map(http_method::mkactivity, "MKACTIVITY"),
 			status_map(http_method::baseline_control, "BASELINE_CONTROL"),
 			status_map(http_method::merge, "MERGE"),
-			status_map(http_method::head, "HEAD")
+			status_map(http_method::head, "HEAD"),
+			status_map(http_method::query, "QUERY"),
+			status_map(http_method::search, "SEARCH"),
+			status_map(http_method::purge, "PURGE")
 		};
 		map<http_method, const char*> _map(table,
 		  table + sizeof(table) / sizeof(table[0]));

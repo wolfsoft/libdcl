@@ -127,20 +127,20 @@ bool datetime::empty() const {
 
 std::string datetime::str(const std::string &format) const {
 	struct tm *tm = localtime(&_t);
-	char buffer[128];
-	strftime(buffer, 128, format.c_str(), tm);
+	char buffer[256];
+	strftime(buffer, sizeof(buffer) - 1, format.c_str(), tm);
 	return std::string(buffer);
 }
 
 std::string datetime::as_gmt() const {
 	struct tm *tm = gmtime(&_t);
-	char buffer[128];
+	char buffer[256];
 	locale_t loc, old_loc;
 
 	loc = newlocale(LC_ALL_MASK, "C", nullptr);
 	old_loc = uselocale(loc);
 	freelocale(loc);
-	strftime(buffer, 128, "%a, %d %b %Y %H:%M:%S GMT", tm);
+	strftime(buffer, sizeof(buffer) - 1, "%a, %d %b %Y %H:%M:%S GMT", tm);
 	uselocale(old_loc);
 
 	return std::string(buffer);

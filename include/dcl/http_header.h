@@ -119,7 +119,10 @@ namespace http_method {
 		baseline_control = 24,
 		merge = 25,
 		unknown = 26,
-		head = 27
+		head = 27,
+		query = 28,
+		search = 29,
+		purge = 30,
 	};
 }
 
@@ -173,7 +176,7 @@ public:
 		class nocase_compare : public std::binary_function<unsigned char,unsigned char,bool> {
 		public:
 			bool operator() (const unsigned char& c1, const unsigned char& c2) const {
-				return tolower (c1) < tolower (c2); 
+				return tolower (c1) < tolower (c2);
 			}
 		};
 
@@ -189,7 +192,7 @@ public:
 	//! Initialize a header
 	/*!
 		Set up a header and initialize it with value.
-		
+
 		\param key a header to be initialized.
 		\param value a header value.
 	*/
@@ -199,14 +202,14 @@ public:
 		Parse a given string (specified by a standard web header, where header
 		and its value are divided by a semicolon). Set up a header and
 		initialize it with parsed value.
-		
+
 		\param header a "header: value" pair.
 	*/
 	void set_header(const std::string &header);
 	//! Get the header value
 	/*!
 		Get a header value specified by key.
-		
+
 		\param key a value key.
 		\return a header value.
 	*/
@@ -214,7 +217,7 @@ public:
 	//! Get iterator to the all headers
 	/*!
 		Obtaining a const_iterator to the all headers added before.
-		
+
 		\return a reference to the collection of http headers.
 	*/
 	const http_headers& all_headers() const {
